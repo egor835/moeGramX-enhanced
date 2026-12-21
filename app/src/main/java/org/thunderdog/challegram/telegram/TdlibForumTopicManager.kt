@@ -293,7 +293,7 @@ class TdlibForumTopicManager(
   }
 
   private fun loadAllTopics(chatId: Long, topics: ArrayList<ForumTopic>, offsetDate: Int, offsetMessageId: Long, offsetForumTopicId: Int, page: Int) {
-    tdlib.send(GetForumTopics(chatId, "", offsetDate, offsetMessageId, offsetForumTopicId, UNREAD_REFRESH_PAGE_SIZE)) { result, error ->
+    tdlib.send(GetForumTopics(chatId, "", 0, false, false, offsetDate, offsetMessageId, offsetForumTopicId, UNREAD_REFRESH_PAGE_SIZE)) { result, error ->
       if (error != null) {
         finishUnreadRefresh(chatId, null, true)
         return@send

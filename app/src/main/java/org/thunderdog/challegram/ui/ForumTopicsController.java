@@ -94,7 +94,7 @@ public class ForumTopicsController extends RecyclerViewController<ForumTopicsCon
     isLoading = true;
     final int generation = loadGeneration;
     final long chatId = chatId();
-    tdlib.send(new TdApi.GetForumTopics(chatId, "", nextOffsetDate, nextOffsetMessageId, nextOffsetForumTopicId, PAGE_SIZE), (result, error) -> runOnUiThreadOptional(() -> {
+    tdlib.send(new TdApi.GetForumTopics(chatId, "", 0, false, false, nextOffsetDate, nextOffsetMessageId, nextOffsetForumTopicId, PAGE_SIZE), (result, error) -> runOnUiThreadOptional(() -> {
       if (generation != loadGeneration) {
         return;
       }

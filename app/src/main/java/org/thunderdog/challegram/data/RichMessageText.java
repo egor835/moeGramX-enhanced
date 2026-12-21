@@ -673,7 +673,7 @@ public final class RichMessageText {
         TdApi.PageBlockExpandableBlockQuote quote = (TdApi.PageBlockExpandableBlockQuote) block;
         blockSeparator();
         appendQuoted(() -> {
-          appendText(quote.text);
+          appendBlocksCompact(quote.blocks, depth);
           appendCredit(quote.credit);
         }, true);
         break;

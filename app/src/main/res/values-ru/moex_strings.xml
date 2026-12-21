@@ -176,4 +176,5 @@
   <string name="RemoveFromDownloads">Убрать из загрузок</string>
   <string name="ClearDownloadsList">Очистить список загрузок</string>
   <string name="ScanQRFullSubtitleLink">Отсканируйте QR-код, чтобы войти или открыть ссылку.</string>
+  <string name="OriginalQuoteNotFound">Цитируемый текст не найден</string>
 </resources>

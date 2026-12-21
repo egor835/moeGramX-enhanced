@@ -61,7 +61,7 @@ public class MessageTextSelection implements Text.SelectionDelegate {
       return;
     }
     TdApi.FormattedText formattedText = new TdApi.FormattedText(quote, null);
-    TdApi.InputTextQuote inputQuote = new TdApi.InputTextQuote(formattedText, position);
+    TdApi.InputTextQuote inputQuote = new TdApi.InputTextQuote(formattedText, new TdApi.RichText[0], position);
     c.showReply(
       new MessageWithProperties(message.getMessage(), message.lastMessageProperties()),
       inputQuote, 0, "", true, true

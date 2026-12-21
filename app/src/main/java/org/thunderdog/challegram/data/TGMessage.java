@@ -3060,7 +3060,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
                 } else {
                   TdApi.InputTextQuote quote = null;
                   if (!Td.isEmpty(replyToMessage.quote)) {
-                    quote = new TdApi.InputTextQuote(replyToMessage.quote.text, replyToMessage.quote.position);
+                    quote = new TdApi.InputTextQuote(replyToMessage.quote.text, replyToMessage.quote.richTexts, replyToMessage.quote.position);
                   }
                   tdlib.ui().openMessage(controller(), replyToMessage.chatId, new MessageId(replyToMessage), openParameters(), quote);
                 }
@@ -3069,7 +3069,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
               } else {
                 TdApi.InputTextQuote quote = null;
                 if (!Td.isEmpty(replyToMessage.quote)) {
-                  quote = new TdApi.InputTextQuote(replyToMessage.quote.text, replyToMessage.quote.position);
+                  quote = new TdApi.InputTextQuote(replyToMessage.quote.text, replyToMessage.quote.richTexts, replyToMessage.quote.position);
                 }
                 highlightOtherMessage(new MessageId(replyToMessage), quote);
               }

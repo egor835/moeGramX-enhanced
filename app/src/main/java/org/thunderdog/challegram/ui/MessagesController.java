@@ -6776,7 +6776,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         trimmedEntities.add(entity);
       }
     }
-    return new TdApi.InputTextQuote(new TdApi.FormattedText(string.substring(0, end), trimmedEntities.toArray(new TdApi.TextEntity[0])), quote.position);
+    return new TdApi.InputTextQuote(new TdApi.FormattedText(string.substring(0, end), trimmedEntities.toArray(new TdApi.TextEntity[0])), quote.richTexts, quote.position);
   }
 
   public static class ReplyInfo {

@@ -20,8 +20,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import org.thunderdog.challegram.push.PushServiceSelector
 import org.thunderdog.challegram.service.PushHandler
+import org.thunderdog.challegram.telegram.TdlibManager
 import org.thunderdog.challegram.unsorted.AppContext
 import org.thunderdog.challegram.unsorted.DeviceTokenRetrieverInstance
+import org.thunderdog.challegram.util.text.CodeHighlighter
 import tgx.bridge.*
 import tgx.flavor.TgxApplication
 
@@ -50,6 +52,12 @@ class BaseApplication : TgxApplication(), Configuration.Provider {
     AppContext.init(applicationContext)
 
     PushServiceSelector.configure(this, DeviceTokenRetrieverInstance.get())
+  }
+
+  override fun onTrimMemory(level: Int) {
+    super.onTrimMemory(level)
+    TdlibManager.trimMemory(level)
+    CodeHighlighter.trimMemory(level)
   }
 
   override val workManagerConfiguration: Configuration

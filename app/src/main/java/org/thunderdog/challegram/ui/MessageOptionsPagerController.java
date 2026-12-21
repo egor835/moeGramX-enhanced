@@ -81,6 +81,7 @@ import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.android.widget.FrameLayoutFix;
 import me.vkryl.core.MathUtils;
 import me.vkryl.core.StringUtils;
+import moe.kirao.mgx.utils.MediaPlatformUtils;
 import tgx.td.Td;
 
 public class MessageOptionsPagerController extends BottomSheetViewController<OptionDelegate> implements
@@ -443,8 +444,11 @@ public class MessageOptionsPagerController extends BottomSheetViewController<Opt
     } else {
       hintHeight = 0;
     }
-    if (state.emojiPackIds.length > 0) {
+    if (state.emojiPackIds.length > 0 || state.platformText != null) {
       hintHeight += Screen.dp(40);
+      if (state.emojiPackIds.length > 0 && state.platformText != null) {
+        hintHeight += Screen.dp(20);
+      }
     }
     if (state.options.subtitle != null) {
       // FIXME: this works only for single line
@@ -488,7 +492,7 @@ public class MessageOptionsPagerController extends BottomSheetViewController<Opt
       };
 
       MessageOptionsController c = new MessageOptionsController(context, this.tdlib, getThemeListeners());
-      c.setArguments(new MessageOptionsController.Args(state.options, onClickListener, state.message.getFirstEmojiId(), state.emojiPackIds, () -> hidePopupWindow(true)));
+      c.setArguments(new MessageOptionsController.Args(state.options, onClickListener, state.message.getFirstEmojiId(), state.emojiPackIds, state.platformText, () -> hidePopupWindow(true)));
       c.getValue();
       setHeaderPosition(getContentOffset() + HeaderView.getTopOffset());
       setDefaultListenersAndDecorators(c);
@@ -1042,6 +1046,7 @@ public class MessageOptionsPagerController extends BottomSheetViewController<Opt
     public final TdApi.AvailableReaction[] availableReactions;
     public final Set<String> chosenReactions;
     public final long[] emojiPackIds;
+    public final @Nullable TdApi.FormattedText platformText;
     public final boolean isPremium;
 
     public final boolean needShowMessageOptions;
@@ -1065,6 +1070,7 @@ public class MessageOptionsPagerController extends BottomSheetViewController<Opt
       this.options = options;
       this.tdlib = message.tdlib();
       this.emojiPackIds = message.getUniqueEmojiPackIdList();
+      this.platformText = MediaPlatformUtils.getPlatformText(message.getMessage().content);
       this.onReactionClickListener = onReactionClickListener;
       this.isPremium = message.tdlib().hasPremium();
 

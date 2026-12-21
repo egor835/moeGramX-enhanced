@@ -6,6 +6,11 @@
 # header note.
 # Path to Android SDK
 sdk.dir=
+
+# See scripts/setup-rust.sh
+rust.dir=
+msys2.dir=
+google_services.file=
 telegram.api_id=94575
 telegram.api_hash=a3406de8d171bb422bb6ddf3bbd800e2
 org.gradle.workers.max=12
